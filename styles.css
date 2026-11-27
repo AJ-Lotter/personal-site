@@ -46,7 +46,7 @@ body {
 }
 
 .content {
-    padding-top: 4rem;
+    padding-top: 7rem;
     border: none;
     display: grid;
     grid-template-columns: repeat(12, [col-start] 1fr);
@@ -687,7 +687,7 @@ hr {
 /* Expanded/minimized layout sizing fix */
 @media only screen and (min-width: 1200px) {
     .content {
-        margin-top:4rem;
+        margin-top:10rem;
     }
     .content:has(.about-me.about-me-expanded) {
         /* Use one large row for About Me and one compact row for the other items.
