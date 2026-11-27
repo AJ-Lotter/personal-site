@@ -17,12 +17,12 @@ body {
 }
 
 #stars {
-  position: fixed; /* Keeps the canvas in place while scrolling */
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;  
+    position: fixed; /* Keeps the canvas in place while scrolling */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;  
 }
 
 .container {
@@ -43,7 +43,6 @@ body {
     border: var(--border-light);
     border-radius: var(--border-radius);
     grid-column: col-start / span 12;
-
 }
 
 .content {
@@ -51,25 +50,177 @@ body {
     border: none;
     display: grid;
     grid-template-columns: repeat(12, [col-start] 1fr);
-    grid-column: 2 / span 10;
+    grid-column: 3 / span 8;
 }
 
 .about-me {
     text-align: left;
-    padding: 1rem;
+    padding: 1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    overflow-y: visible;
+    max-height: 700px;
 }
 
-.expand-button {
-    text-align: right;
+.content > * {
+    transition: background .5s;
 }
 
-.greeting {
+.about-me:hover {
+    background: #ffffff5b;
+}
+
+.main-heading {
     font-weight: bold;
+    font-size: 3rem;
 }
 
 .headline {
     font-weight: 100;
     color: #d6d6d6;
+}
+
+#intro {
+    display: block;
+}
+
+#first-page, #second-page, #third-page, #fourth-page {
+    min-height: 100%;
+    display: none;
+}
+
+.secondary-heading {
+    padding-bottom: 2rem;
+}
+
+.experience {
+    display: grid;    
+    grid-template-columns: repeat(2, auto);
+    column-gap: 2rem;
+}
+
+.experience-card {
+    border: var(--border-light);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+}
+
+.experience-card-date {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.experience-card-heading {
+    font-size: 2rem;
+    font-weight: bolder;
+    padding: .25rem 0;
+}
+
+.experience-card-company {
+    font-size: 1.4rem;
+    font-weight: lighter;
+    padding: .25rem 0;
+}
+
+ul li {
+    list-style-type: disc;
+    color: #bbbbbb;
+    list-style-position: inside;
+    font-size: 1rem;
+    font-weight: bold;  
+}
+
+.education {
+    display: grid;    
+    grid-template-columns: repeat(2, auto);
+    column-gap: 2rem;   
+}
+
+.education-card {
+    border: var(--border-light);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+}
+
+.education-date {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.education-name {
+    font-size: 2rem;
+    font-weight: bolder;
+    padding: 1rem 0;
+}
+
+.education-instiution {
+    font-size: 1rem;
+    font-weight: bold; 
+}
+
+.certifications {
+    display: grid;    
+    grid-template-columns: repeat(2, auto);
+    column-gap: 2rem;   
+}
+
+.certification-card {
+    border: var(--border-light);
+    border-radius: var(--border-radius);
+    padding: 1rem;
+}
+
+.certification-name {
+    font-size: 1.2rem;
+    font-weight: bolder;
+    padding: 1rem 0;
+}
+
+.certification-organisation {
+    display: inline;
+}
+
+.certification-date {
+    display: inline;
+    padding-left: 3rem;
+}
+
+.certification-date:before {
+    content: "\2022";
+    padding-right: .5rem;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-color: transparent transparent; /* thumb and track color */
+  scrollbar-width: 0px;
+}
+
+*::-webkit-scrollbar {
+  width: 0;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: transparent;
+  border: none;
+}
+
+* {
+  -ms-overflow-style: none;
+}
+
+ol, li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+hr {
+    margin: 2rem 0;
 }
 
 .social {
@@ -85,15 +236,16 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    background-color: #fff;
+    margin: 1rem 0;
+    border-radius: var(--border-radius);
 }
 
 .social div img{
-    background-color: #fff;
-    max-width: 100%;
-    margin: 1rem 0;
+    max-width: 50%;
     border-radius: var(--border-radius);
-
 }
+
 .social div span {
     display: none;
 }
@@ -105,28 +257,13 @@ body {
     justify-content: center;
 }
 
-.cv > svg {
-    width: 3rem;
-}
-
-.tech-stack {
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    gap: 1rem;
-    grid-column: col-start / span 12;
-    padding: 1rem;
-}
 
 /* Project css */
 
-.project {
 
-}
 
 .project-header {
     padding: 1rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
 }
 
 .project-display {
@@ -139,7 +276,7 @@ body {
 .project-card {
     border: var(--border-light);
     border-radius: var(--border-radius);
-    max-width: 70%;    
+    max-width: 80%;    
 }
 
 .project-img {
@@ -160,13 +297,22 @@ body {
     font-weight: 10;
 }
 
+.tech-stack {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: .5rem;
+    grid-column: col-start / span 12;
+    padding: 1rem 1rem 0 1rem;
+    margin: 0;
+}
+
 .card.tech-heading {
+    margin: auto 0;
     border:none;
     
 }
 .card.tech-heading:hover {
     border:none;
-    
 }
 
 .card {
@@ -174,8 +320,8 @@ body {
     border-radius: var(--border-radius);
     display: flex;
     flex-direction: column;
-    padding: .75rem 1rem 0 1rem;
-    min-width: 7.5rem;
+    padding: .75rem 0rem 0 0rem;
+    min-width: 5rem;
     transition: border 1s;
 }
 
@@ -183,14 +329,10 @@ body {
     border: var(--border-hover);
 }
 
-.card-icon img{
-    background-color: #fff;
-    width: 35%;
-    border-radius: var(--border-radius);
-}
 
 .card > .card-text {
     padding-top: .75rem;
+    font-weight: bold;
     font-size: 1rem;
 }
 
@@ -202,7 +344,7 @@ body {
 @media only screen and (max-width: 600px) {
     .content {
         grid-column: 2 / span 10;
-        padding-top: 5rem;
+        padding-top: 4rem;
         grid-template-rows: repeat(12, auto);
         
     }
@@ -219,7 +361,7 @@ body {
         text-align: right;
     }
 
-    .greeting{
+    .main-heading{
         grid-column: 1;
         grid-row: 1;
         word-wrap: none;
@@ -308,10 +450,9 @@ body {
         text-align: right;
     }
 
-    .greeting{
+    .main-heading{
         grid-column: 1;
         grid-row: 1;
-        
     }
 
     .headline {
@@ -380,13 +521,10 @@ body {
 /* Medium devices (landscape tablets, 768px and up) */
 @media only screen and (min-width: 768px) {
     .content {
-        margin-top: 5rem;
+        margin-top: 3rem;
         grid-column:3 / span 8;
     }
 
-    .greeting {
-        font-size: 2rem;
-    }
 
     .headline {
         display: block;
@@ -397,8 +535,12 @@ body {
         grid-column: 1/ span 4;
     }
 
-    .social {
+    .main-heading {
+        font-size: 1.75rem;
+    }
 
+    .secondary-heading {
+        font-size: 1.5rem;
     }
 
     .about-me {
@@ -428,6 +570,8 @@ body {
     .tech-stack {
         grid-template-columns: repeat(3, auto);
     }
+
+    
 }
 
 /* Large devices (laptops/desktops, 992px and up) */
@@ -443,14 +587,15 @@ body {
 
     .about-me {
         margin: 0;
+        padding-left: .75rem;
     }
 
-    .greeting {
-        font-size: 2rem;
-    }
-
-    .headline {
+    .main-heading {
         font-size: 1.75rem;
+    }
+
+    .secondary-heading {
+        font-size: 1.5rem;
     }
 
     .social {
@@ -480,12 +625,189 @@ body {
         margin-top: 5rem;
     }
 
-    .card-icon img {
-        width: 20%;
+    .card-icon > img {
+        width: 25%;
     }
     
     .tech-stack {
         overflow-x: none;
-        grid-template-columns: repeat(5, auto);
+        grid-template-columns: repeat(6, auto);
+    }
+
+    .about-me.about-me-expanded {
+        grid-column: col-start / span 12;
+        grid-row: span 10;
+    }
+
+    .content:has(.about-me.about-me-expanded) .projects {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0;
+        grid-column: 6 / span 4;
+        grid-row: 12 / span 2;
+        margin: 1rem;
+    }
+
+    .content:has(.about-me.about-me-expanded) .social{
+        grid-row: 12/ span 1;
+        grid-column: 3 / span 3;
+    } 
+
+    .content:has(.about-me.about-me-expanded) .cv{
+        grid-row: 12/ span 1;
+        grid-column: col-start / span 2;
+        margin: 1rem 1rem 1rem 0;
+    } 
+
+    .content:has(.about-me.about-me-expanded) .tech-stack > .card {
+        display: none;
+        grid-template-columns: 1fr;
+        grid-column: col-start / span 1;
+    }    
+
+    .content:has(.about-me.about-me-expanded) #tech-heading {
+        margin: 0;
+        display: block;
+    } 
+
+    .content:has(.about-me.about-me-expanded) .tech-stack {
+        gap:0;
+        grid-row: 12/ span 2;
+        grid-column: span 3;
+        /* margin: 1rem 0 ; */
+        grid-template-columns: 1fr;
+    } 
+
+    .content:has(.about-me.about-me-expanded) .project-display {
+        display: none;
+    }
+
+}   
+/* Expanded/minimized layout sizing fix */
+@media only screen and (min-width: 1200px) {
+    .content {
+        margin-top:4rem;
+    }
+    .content:has(.about-me.about-me-expanded) {
+        /* Use one large row for About Me and one compact row for the other items.
+           This prevents grid-row 12 from creating oversized implicit rows. */
+        grid-template-rows: minmax(420px, auto) 76px;
+        align-items: stretch;
+    }
+
+    .content:has(.about-me.about-me-expanded) .about-me {
+        display: flex;
+        flex-direction: column;
+        grid-row: 1;
+        min-height: 60vh;
+        max-height: 75vh;
+        overflow-y: scroll;
+    }
+
+    .content:has(.about-me.about-me-expanded) .projects,
+    .content:has(.about-me.about-me-expanded) .social,
+    .content:has(.about-me.about-me-expanded) .cv,
+    .content:has(.about-me.about-me-expanded) .tech-stack {
+        margin-top: 1rem;
+        grid-row: 2;
+        height: 76px;
+        min-height: 0;
+        min-width: 0;
+        align-self: stretch;
+        overflow: hidden;
+    }
+
+    .content:has(.about-me.about-me-expanded) .projects {
+        grid-column: 6 / span 3;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .content:has(.about-me.about-me-expanded) .project-header {
+        width: auto;
+        padding: 0;
+        font-size: 1rem;
+        line-height: 1.2;
+    }
+
+    .content:has(.about-me.about-me-expanded) .project-display {
+        display: none;
+    }
+
+    .content:has(.about-me.about-me-expanded) .social {
+        grid-column: 3 / span 3;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        align-items: center;
+        justify-items: center;
+    }
+
+    .content:has(.about-me.about-me-expanded) .social div {
+        border-radius: var(--border-radius);
+        background: white;
+        width: 100%;
+        height: 100%;
+    }
+
+    .content:has(.about-me.about-me-expanded) .social div img {
+        width: 50%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .content:has(.about-me.about-me-expanded) .cv {
+        grid-column: 1 / span 2;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.85rem;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .content:has(.about-me.about-me-expanded) .cv > svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        flex: 0 0 auto;
+    }
+
+    .content:has(.about-me.about-me-expanded) .tech-stack {
+        grid-column: 9 / span 4;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        gap: 0;
+    }
+
+    .content:has(.about-me.about-me-expanded) .card.tech-heading {
+        font-size: 1rem;
+        font-weight: bold;
+        padding: 0;
+    }
+
+    .content:has(.about-me.about-me-expanded) .tech-stack > .card:not(#tech-heading) {
+        display: none;
+    }
+    
+    .content:has(.about-me.about-me-expanded) .card {
+ 
+    }
+
+    .content:has(.about-me.about-me-expanded) #tech-heading {
+    
+    }
+
+    .content:has(.about-me.about-me-expanded) #first-page,
+    .content:has(.about-me.about-me-expanded) #second-page, 
+    .content:has(.about-me.about-me-expanded) #third-page, 
+    .content:has(.about-me.about-me-expanded) #fourth-page {
+        min-height: 100%;
+        display: block;
     }
 }

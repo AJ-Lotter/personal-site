@@ -9,19 +9,86 @@
 
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body> 
     <canvas id="stars"></canvas>
     <div class="container">
         <div class="content">
-            <div class="about-me">
-                <div class="expand-button" id="expand-about-me">[+]</div>
-                <div class="greeting">Hi, I'm Adrian </div>
-                <div class="headline">I'm a Software Engineer</div>
+            <div class="about-me" id="about-me " onclick="expandAboutMe()">
+                <div id="intro">
+                    <div class="main-heading">Hi, I'm Adrian </div>
+                    <div class="secondary-heading">I'm a Software Engineer</div>
+                </div>
+                <div id="first-page">
+                    <div class="main-heading">Hi, I'm Adrian </div>
+                    <hr>
+                    <div>About me</div>
+                    <div>I am a developer and an IT enthusiast. I have a passion to learn a drive to experiment.</div>
+                </div>                           
+                <div id="second-page">
+                    <div class="main-heading">Experience</div>
+                    <hr>
+                    <div class="secondary-heading">Where I've been</div>
+                    <div class="experience">
+                        <div class="experience-card">
+                            <div class="experience-card-date">2026 - Present</div>
+                            <div class="experience-card-heading">Lorem Ipsum</div>
+                            <div class="experience-card-company">Mercedes</div>
+                            <ul class="experience-card-duties">
+                                <li>asda</li>
+                                <li>asda</li>
+                                <li>asda</li>
+                            </ul>
+                        </div>
+                        <div class="experience-card">
+                            <div class="experience-card-date">2026 - Present</div>
+                            <div class="experience-card-heading">Lorem Ipsum</div>
+                            <div class="experience-card-company">Mercedes</div>
+                            <ul class="experience-card-duties">
+                                <li>asda</li>
+                                <li>asda</li>
+                                <li>asda</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div id="third-page">
+                    <div class="main-heading">Education</div>
+                    <hr>
+                    <div class="secondary-heading">Battle tested</div>
+                    <div class="education">
+                        <div class="education-card">
+                            <div class="education-date">2015 - 2019</div>
+                            <div class="education-name">High School Diploma</div>
+                            <div class="education-instiution">Umtata High School</div>
+                        </div>
+                        <div class="education-card">
+                            <div class="education-date">2015 - 2019</div>
+                            <div class="education-name">High School Diploma</div>
+                            <div class="education-instiution">Umtata High School</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="fourth-page">
+                    <div class="main-heading">Certifications</div>
+                    <hr>
+                    <div class="secondary-heading">Testing grounds</div>
+                    <div class="certifications">
+                        <div class="certification-card">
+                            <div class="certification-name">Microsoft Certified: Azure Fundamentals</div>
+                            <div class="certification-organisation">Microsoft</div>
+                            <div class="certification-date">2024</div>
+                        </div>
+                        <div class="certification-card">
+                            <div class="certification-name">Microsoft Certified: Azure Fundamentals</div>
+                            <div class="certification-organisation">Microsoft</div>
+                            <div class="certification-date">2024</div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="projects">
                 <div class="project-header">
-                    <div style="grid-column: 2 / span 2; text-align: center;">Projects</div>
-                    <div style="text-align: right;">[+]</div>
+                    <div>Projects</div>
                 </div>
                 <div class="project-display">
                     <div><</div>
@@ -31,15 +98,14 @@
                     </div>
                     <div class="">></div>
                 </div>
-                <!-- <div>o o o o o o o</div> -->
             </div>
             <div class="social">
                 <div>
-                    <img src="./images/github-brands-solid.png" alt="">
+                    <img id="github-icon" src="./images/github-brands-solid.png" alt="">
                     <span>Github</span>
                 </div>
                 <div>
-                    <img src="./images/linkedin-in-brands-solid.png" alt="">
+                    <img id="linkedin-icon" src="./images/linkedin-in-brands-solid.png" alt="">
                     <span>LinkedIn</span>
                 </div>
             </div>
@@ -50,64 +116,44 @@
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path fill="rgb(255, 255, 255)" d="M192 64C156.7 64 128 92.7 128 128L128 512C128 547.3 156.7 576 192 576L448 576C483.3 576 512 547.3 512 512L512 234.5C512 217.5 505.3 201.2 493.3 189.2L386.7 82.7C374.7 70.7 358.5 64 341.5 64L192 64zM453.5 240L360 240C346.7 240 336 229.3 336 216L336 122.5L453.5 240z"/></svg>
             </div>
             <div class="tech-stack">
-                <div class="card tech-heading">
-                    <h5>
-                        My Tech Stack
-                    </h5>
+                <div class="card tech-heading" id="tech-heading">
+                        My Tech Stack 
                 </div>
                 <div class="card">
                     <div class="card-icon">
-                        <img src="./images/css-brands-solid.png" alt="">
+                        <img src="./images/cascading-style-sheets.png" alt="">
                     </div>
                     <h6 class="card-text">CSS</h6>
                 </div>                
                 <div class="card">
                     <div class="card-icon">
-                        <img src="./images/css-brands-solid.png" alt="">
+                        <img src="./images/cpp.png" alt="" >
                     </div>
-                    <h6 class="card-text">CSS</h6>
+                    <h6 class="card-text">C++</h6>
                 </div>                
                 <div class="card">
                     <div class="card-icon">
-                        <img src="./images/css-brands-solid.png" alt="">
+                        <img
+                        src="./images/python.png" alt="" >
                     </div>
-                    <h6 class="card-text">CSS</h6>
-                </div>                    <div class="card">
-                    <div class="card-icon">
-                        <img src="./images/css-brands-solid.png" alt="">
-                    </div>
-                    <h6 class="card-text">CSS</h6>
+                    <h6 class="card-text">Python</h6>
                 </div>                    
                 <div class="card">
                     <div class="card-icon">
-                        <img src="./images/css-brands-solid.png" alt="">
+                        <img src="./images/html-icon.png" alt="" >
                     </div>
-                    <h6 class="card-text">CSS</h6>
-                </div>        
+                    <h6 class="card-text">HTML</h6>
+                </div>           
                 <div class="card">
                     <div class="card-icon">
-                        <img src="./images/css-brands-solid.png" alt="">
+                        <img src="./images/js-icon.png" alt="" >
                     </div>
-                    <h6 class="card-text">CSS</h6>
-                </div>    
-                                <div class="card">
-                    <div class="card-icon">
-                        <img src="./images/css-brands-solid.png" alt="">
-                    </div>
-                    <h6 class="card-text">CSS</h6>
-                </div>    
-                                <div class="card">
-                    <div class="card-icon">
-                        <img src="./images/css-brands-solid.png" alt="">
-                    </div>
-                    <h6 class="card-text">CSS</h6>
-                </div>               
+                    <h6 class="card-text">JavaScript</h6>
+           
             </div>
         </div>
     </div>
-
-    <script>
-        
+    <script>    
         const canvas = document.getElementById("stars");
 
         const ctx = canvas.getContext("2d");
