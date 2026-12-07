@@ -13,7 +13,13 @@
 }
 
 body {
+    --index: 0;
     background: #000
+}
+
+
+.about-me-heading {
+    display: none;
 }
 
 #stars {
@@ -268,18 +274,54 @@ hr {
 
 .project-display {
     display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
     align-items: center;
+    gap: .75rem;
+    padding: 0 .75rem;
+}
+
+.project-viewport {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.project-track{
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    gap: 2rem;
+    overflow: visible;
+    transform: translateX(calc((var(--index) * -490px) - (var(--index) * 2rem)));
+    transition: all 250ms ease-in-out;
+}
+
+
+.project-nav {
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: var(--border-light);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1.25rem;
+    transition: background .2s, border-color .2s;
+}
+
+.project-nav:hover,
+.project-nav:focus-visible {
+    background: #ffffff2b;
+    border-color: #fff;
 }
 
 .project-card {
+    min-width: 490px;
     border: var(--border-light);
     border-radius: var(--border-radius);
-    max-width: 80%;    
 }
 
 .project-img {
+    width: 100%;
     border-radius: var(--border-radius) var(--border-radius) 0 0;
 }
 
@@ -683,12 +725,21 @@ hr {
         display: none;
     }
 
+    .content:has(.about-me.about-me-expanded) .project-pagination {
+        display: none;
+    }
+
 }   
 /* Expanded/minimized layout sizing fix */
 @media only screen and (min-width: 1200px) {
     .content {
         margin-top:10rem;
     }
+
+    .content:has(.about-me.about-me-expanded) {
+        margin-top: 5rem;
+    }
+
     .content:has(.about-me.about-me-expanded) {
         /* Use one large row for About Me and one compact row for the other items.
            This prevents grid-row 12 from creating oversized implicit rows. */
@@ -716,6 +767,7 @@ hr {
         min-width: 0;
         align-self: stretch;
         overflow: hidden;
+        font-weight: bold;
     }
 
     .content:has(.about-me.about-me-expanded) .projects {
@@ -794,14 +846,6 @@ hr {
     .content:has(.about-me.about-me-expanded) .tech-stack > .card:not(#tech-heading) {
         display: none;
     }
-    
-    .content:has(.about-me.about-me-expanded) .card {
- 
-    }
-
-    .content:has(.about-me.about-me-expanded) #tech-heading {
-    
-    }
 
     .content:has(.about-me.about-me-expanded) #first-page,
     .content:has(.about-me.about-me-expanded) #second-page, 
@@ -809,5 +853,149 @@ hr {
     .content:has(.about-me.about-me-expanded) #fourth-page {
         min-height: 100%;
         display: block;
+    }
+
+    .content:has(.projects.projects-expanded) {
+        margin-top: 5rem;
+        grid-template-rows: minmax(420px, auto) 76px;
+        align-items: stretch;
+    }
+
+    .content:has(.projects.projects-expanded) .projects.projects-expanded {
+        grid-column: col-start / span 12;
+
+        display: flex;
+        flex-direction: column;
+        grid-row: 1;
+        min-height: 75vh;
+        margin: 0;
+    }
+
+    .content:has(.projects.projects-expanded) .project-header {
+        padding: .5rem 1rem;
+        font-size: 1.25rem;
+    }
+
+    .content:has(.projects.projects-expanded) .project-display {
+        flex: 1;
+        min-height: 0;
+    }
+
+    .content:has(.projects.projects-expanded)  .about-me-heading {
+        display: block;
+        text-align: center;
+    }
+
+    .content:has(.projects.projects-expanded)  .main-heading{
+        display: none;
+    }
+
+    .content:has(.projects.projects-expanded) .secondary-heading {
+        display: none;
+    }
+
+    .content:has(.projects.projects-expanded) .project-viewport {
+        height: 100%;
+    }
+
+    .content:has(.projects.projects-expanded) .project-track,
+    .content:has(.projects.projects-expanded) .project-card {
+        height: 100%;
+    }
+
+    .content:has(.projects.projects-expanded) .project-card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .content:has(.projects.projects-expanded) .project-img {
+        flex: 1;
+        min-height: 0;
+        object-fit: cover;
+    }
+
+    .content:has(.projects.projects-expanded) .project-title {
+        padding: .5rem 1rem;
+        font-size: 1rem;
+    }
+
+    .content:has(.projects.projects-expanded) .about-me,
+    .content:has(.projects.projects-expanded) .social,
+    .content:has(.projects.projects-expanded) .cv,
+    .content:has(.projects.projects-expanded) .tech-stack {
+        grid-row: 2;
+        height: 76px;
+        min-height: 0;
+        min-width: 0;
+        align-self: stretch;
+        overflow: hidden;
+        margin-top: 1rem;
+    }
+
+    .content:has(.projects.projects-expanded) .about-me {
+        grid-column: 3 / span 3;
+        display: flex;
+        justify-content: center;
+        padding: .5rem;
+    }
+
+    .content:has(.projects.projects-expanded) .about-me .secondary-heading {
+        display: none;
+    }
+
+    .content:has(.projects.projects-expanded) .about-me .main-heading {
+        font-size: .9rem;
+        line-height: 1.2;
+    }
+
+    .content:has(.projects.projects-expanded) .social {
+        grid-column: 6 / span 3;
+        padding: 0 1rem;
+        grid-template-columns: 1fr 1fr;
+        gap:1rem;
+        justify-items: center;
+    }
+
+    .content:has(.projects.projects-expanded) .social div {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+    }
+
+    .content:has(.projects.projects-expanded) .social div img {
+        width: 50%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .content:has(.projects.projects-expanded) .cv {
+        grid-column: 1 / span 2;
+        display: flex;
+        flex-direction: row;
+        gap: .4rem;
+        font-size: .85rem;
+        line-height: 1.2;
+        margin-right: 1rem;
+    }
+
+
+    .content:has(.projects.projects-expanded) .tech-stack {
+        grid-column: 9 / span 4;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0;
+        gap: 0;
+    }
+
+    .content:has(.projects.projects-expanded) .tech-stack > .card:not(#tech-heading) {
+        display: none;
+    }
+
+    .content:has(.projects.projects-expanded) #tech-heading {
+        display: block;
+        font-size: 1rem;
+        padding: 0;
     }
 }

@@ -1,45 +1,31 @@
 
-function expandAboutMe() {
-    const content = document.querySelector(".content");
-    const aboutMe = document.querySelector(".about-me");
+const layoutAnimations = new WeakMap();
 
-    // FIRST: Record original positions and sizes
+function animateLayoutChange(content, updateLayout) {
     const elements = [...content.children];
+    elements.forEach(element => {
+        layoutAnimations.get(element)?.cancel();
+        layoutAnimations.delete(element);
+    });
 
     const firstPositions = new Map(
-        elements.map(element => [
-            element,
-            element.getBoundingClientRect()
-        ])
+        elements.map(element => [element, element.getBoundingClientRect()])
     );
 
-    // LAST: Change the layout
-    aboutMe.classList.toggle("about-me-expanded");
-
-    // Force the browser to calculate the new layout
+    updateLayout();
     content.offsetHeight;
 
-    // INVERT + PLAY: Animate from old positions to new positions
     elements.forEach(element => {
         const first = firstPositions.get(element);
         const last = element.getBoundingClientRect();
 
         if (!first || !last.width || !last.height) return;
 
-        const x = first.left - last.left;
-        const y = first.top - last.top;
-
-        const scaleX = first.width / last.width;
-        const scaleY = first.height / last.height;
-
-        element.animate(
+        const animation = element.animate(
             [
                 {
                     transformOrigin: "top left",
-                    transform: `
-                        translate(${x}px, ${y}px)
-                        scale(${scaleX}, ${scaleY})
-                    `
+                    transform: `translate(${first.left - last.left}px, ${first.top - last.top}px) scale(${first.width / last.width}, ${first.height / last.height})`
                 },
                 {
                     transformOrigin: "top left",
@@ -52,5 +38,66 @@ function expandAboutMe() {
                 fill: "both"
             }
         );
+
+        layoutAnimations.set(element, animation);
+        animation.onfinish = () => {
+            if (layoutAnimations.get(element) !== animation) return;
+            animation.cancel();
+            layoutAnimations.delete(element);
+        };
     });
+}
+
+function toggleExpandedPanel(panelClass, otherPanelClass) {
+    const content = document.querySelector(".content");
+    const panel = content.querySelector(`.${panelClass}`);
+    const otherPanel = content.querySelector(`.${otherPanelClass}`);
+    const shouldExpand = !panel.classList.contains(`${panelClass}-expanded`);
+
+    animateLayoutChange(content, () => {
+        panel.classList.remove(`${panelClass}-expanded`);
+        otherPanel.classList.remove(`${otherPanelClass}-expanded`);
+
+        if (shouldExpand) {
+            panel.classList.add(`${panelClass}-expanded`);
+        }
+    });
+}
+
+function expandAboutMe() {
+    toggleExpandedPanel("about-me", "projects");
+}
+
+function expandProjectSection() {
+    toggleExpandedPanel("projects", "about-me");
+}
+
+document.querySelector(".projects").addEventListener("click", event => {
+    if (event.target.closest("button, .project-pagination")) return;
+    expandProjectSection();
+});
+
+const PreviousBtn = document.querySelector(".project-prev");
+const NextBtn = document.querySelector(".project-next");
+
+const body = document.querySelector("body");
+
+let slideCount = 1;
+
+NextBtn.addEventListener("click", NextSlide);
+
+PreviousBtn.addEventListener("click", PrevSlide);
+
+function NextSlide() {
+  if (slideCount < 3) {
+    slideCount = slideCount + 1;
+  }
+  body.style.setProperty("--index", slideCount - 1);
+}
+
+function PrevSlide() {
+  if (slideCount > 1) {
+    slideCount = slideCount - 1;
+  }
+  body.style.setProperty("--index", slideCount - 1);
 }

@@ -15,16 +15,17 @@
         <div class="content">
             <div class="about-me" id="about-me " onclick="expandAboutMe()">
                 <div id="intro">
+                    <div class="about-me-heading">About Me</div>
                     <div class="main-heading">Hi, I'm Adrian </div>
                     <div class="secondary-heading">I'm a Software Engineer</div>
                 </div>
-                <div id="first-page">
+                <div id="first-page" class="about-me-section">
                     <div class="main-heading">Hi, I'm Adrian </div>
                     <hr>
                     <div>About me</div>
                     <div>I am a developer and an IT enthusiast. I have a passion to learn a drive to experiment.</div>
                 </div>                           
-                <div id="second-page">
+                <div id="second-page" class="about-me-section">
                     <div class="main-heading">Experience</div>
                     <hr>
                     <div class="secondary-heading">Where I've been</div>
@@ -39,7 +40,7 @@
                                 <li>asda</li>
                             </ul>
                         </div>
-                        <div class="experience-card">
+                        <div class="experience-card" class="about-me-section">
                             <div class="experience-card-date">2026 - Present</div>
                             <div class="experience-card-heading">Lorem Ipsum</div>
                             <div class="experience-card-company">Mercedes</div>
@@ -51,7 +52,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="third-page">
+                <div id="third-page" class="about-me-section">
                     <div class="main-heading">Education</div>
                     <hr>
                     <div class="secondary-heading">Battle tested</div>
@@ -90,13 +91,27 @@
                 <div class="project-header">
                     <div>Projects</div>
                 </div>
-                <div class="project-display">
-                    <div><</div>
-                    <div class="project-card">
-                        <img class="project-img" src="./images/project-img.avif" alt="">
-                        <div class="project-title">Low-Cost Phasor Measurement Unit</div>
+                <div class="project-display" role="region" aria-label="Featured projects" aria-roledescription="carousel" tabindex="0">
+                    <button class="project-nav project-prev" type="button" aria-label="Previous project">&#10094;</button>
+                    <div class="project-viewport">
+                        <div class="project-track">
+                            <article class="project-card">
+                                <img class="project-img" src="./images/project-img.avif" alt="">
+                                <div class="project-title">Low-Cost Phasor Measurement Unit</div>
+                            </article>
+                            <article class="project-card">
+                                <img class="project-img" src="./images/project-img.avif" alt="">
+                                <div class="project-title">Low-Cost Phasor Measurement Unit</div>
+                            </article>
+                            <article class="project-card">
+                                <img class="project-img" src="./images/project-img.avif" alt="">
+                                <div class="project-title">Low-Cost Phasor Measurement Unit</div>
+                            </article>
+                        </div>
                     </div>
-                    <div class="">></div>
+                    <button class="project-nav project-next" type="button" aria-label="Next project">&#10095;</button>
+                </div>
+                <div class="project-pagination" aria-label="Choose a project">
                 </div>
             </div>
             <div class="social">
@@ -149,9 +164,8 @@
                         <img src="./images/js-icon.png" alt="" >
                     </div>
                     <h6 class="card-text">JavaScript</h6>
-           
+                </div>
             </div>
-        </div>
     </div>
     <script>    
         const canvas = document.getElementById("stars");
